@@ -1,57 +1,121 @@
-
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRIMACO Logistique - Lomé vers le Sahel</title>
-<meta name="description" content="PRIMACO Logistique - Transport, transit douane, livraison conteneurs Lomé vers Ouagadougou, Niamey, Bamako">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIMACO - Gestion Booking</title>
 <style>
-:root{--green:#12372c;--gold:#c8a76a;--bg:#f3f6f4;--ink:#17251f;--muted:#6b7b73;--line:#e1e9e4}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 16px}
-header{position:sticky;top:0;background:var(--green);color:#fff;z-index:10}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px}.logo b{width:44px;height:44px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:22px}.logo span{font-weight:900;letter-spacing:1px;font-size:20px}.logo small{display:block;font-size:10px;letter-spacing:3px;color:#d3e1d9}
-nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-weight:600;font-size:14px}nav a:hover{color:var(--gold)}
-.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer}.btn-gold{background:var(--gold);color:#192b22}.btn-line{background:transparent;color:#fff;border:1px solid #ffffff55}.btn-green{background:var(--green);color:#fff}
-.hero{background:linear-gradient(90deg,#12372c 0%,#12372c 55%,transparent 55%),url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c8f5?w=1200') center/cover;color:#fff;padding:56px 0}.hero h1{font-size:44px;line-height:1.1;margin:0;max-width:560px}.hero p{max-width:520px;color:#d3e1d9;line-height:1.6}.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-section{padding:32px 0}h2{margin:0 0 8px;font-size:26px;color:var(--green)}.muted{color:var(--muted)}
-.track{background:#e8efe9;border-radius:16px;padding:20px;text-align:center}.track input{padding:13px;border:1px solid #ccc;border-radius:10px;width:100%;max-width:420px}.track form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:12px;text-transform:uppercase}
-.badge{padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.info{background:#dbeafe;color:#1d4ed8}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d8e2dc;border-radius:10px;font:inherit}label{display:block;font-size:13px;font-weight:650;margin-bottom:10px}
-footer{background:var(--green);color:#fff;padding:24px 0;margin-top:20px}
-@media(max-width:750px){.grid3,.grid2{grid-template-columns:1fr}.hero{padding:30px 0;background:var(--green)}.hero h1{font-size:32px}}
-</style></head><body>
-<header><div class="wrap top"><div class="logo"><b>P</b><div><span>PRIMACO</span><small>LOGISTIQUE</small></div></div><nav><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#suivi">Suivi</a><a href="#gestion">Gestion</a><a href="#devis">Devis</a><a href="#contact">Contact</a></nav><a href="https://wa.me/22899444563" target="_blank"><button class="btn btn-gold">WhatsApp</button></a></div></header>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f4f3}
+header{background:#12372c;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px} header b span{color:#d4af37}
+.top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.card h3{margin:0;font-size:12px;color:#666} .card p{font-size:24px;margin:8px 0 0;font-weight:bold}
+.wrap{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:0 16px 20px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.top{grid-template-columns:repeat(2,1fr)}}
+label{font-size:12px;font-weight:bold;color:#12372c}
+input,select,textarea{width:100%;padding:11px;margin:4px 0 10px;border:1px solid #ddd;border-radius:8px}
+button{background:#12372c;color:#fff;border:none;padding:13px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:6px}
+button.gold{background:#d4af37;color:#12372c}
+button.small{width:auto;padding:10px 14px;margin:0}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:1000px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}
+th{background:#12372c;color:#fff;white-space:nowrap}
+.actions button{width:auto;padding:6px 9px;margin:2px;font-size:12px}
+.filters{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+.filters h3{margin:0 0 10px;font-size:14px;color:#12372c}
+.f-row{display:grid;grid-template-columns:1fr 1fr 1fr 140px 110px;gap:10px}
+@media(max-width:700px){.f-row{grid-template-columns:1fr 1fr}}
+.f-row input,.f-row select{margin:0}
+.f-row label{font-size:11px}
+.scroll{overflow:auto;background:#fff;border-radius:12px}
+.badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.En-attente{background:#fff3cd} .En-transit{background:#cfe2ff} .Dédouanement{background:#f8d7da} .Livré{background:#d1e7dd}
+.count{font-size:13px;color:#666;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div><b>P <span>PRIMACO</span></b><br><small>GESTION INTERNE BOOKING • +228 99 44 45 63</small></div><div>👤 Admin</div></header>
 
-<div id="accueil" class="hero"><div class="wrap"><h1>Votre logistique, de Lomé vers le Sahel</h1><p>Solutions de transport, transit douane et logistique dédiées au corridor Lomé - Sahel. Fiable, rapide et transparent.</p><div class="hero-btns"><a href="#suivi"><button class="btn btn-gold">Suivre mon conteneur</button></a><a href="#devis"><button class="btn btn-line">Devis gratuit</button></a></div><p style="margin-top:16px;font-size:13px">⭐ +500 conteneurs livrés • Lomé → Ouagadougou • Niamey • Bamako • Appelez : +228 99 44 45 63</p></div></div>
+<div class="top">
+<div class="card"><h3>TOTAL BOOKING</h3><p id="cTotal">0</p></div>
+<div class="card"><h3>EN TRANSIT</h3><p id="cTransit">0</p></div>
+<div class="card"><h3>EN ATTENTE</h3><p id="cAttente">0</p></div>
+<div class="card"><h3>LIVRÉS</h3><p style="color:#d4af37" id="cLivre">0</p></div>
+</div>
 
 <div class="wrap">
-<section id="services"><h2>Nos services</h2><p class="muted">Un accompagnement complet pour vos opérations au Togo et vers le Sahel</p><div class="grid3" style="margin-top:16px">
-<div class="card"><h3>🚢 Transport Conteneurs</h3><p>Fret maritime, routier et multimodal. Suivi en temps réel depuis le port de Lomé.</p></div>
-<div class="card"><h3>📄 Transit Douane</h3><p>Déclaration, dédouanement et formalités douanières au Togo. Conformité et rapidité garanties.</p></div>
-<div class="card"><h3>📍 Livraison Sahel</h3><p>Livraison porte-à-porte vers Ouagadougou, Niamey, Bamako via corridors sécurisés.</p></div>
-</div></section>
-
-<section id="suivi"><div class="track"><h2>Suivez votre envoi en quelques secondes</h2><p class="muted">Entrez votre numéro de conteneur ou de booking</p><form onsubmit="return track(event)"><input id="trackNum" placeholder="Ex. MSCU1234567 ou BK-2026-001"><button class="btn btn-gold" type="submit">Suivre</button></form><div id="trackResult" style="margin-top:14px;font-weight:700"></div><p class="muted" style="font-size:12px">Exemple : MSCU1234567 • CMAU9876543 • MEDU4567890 • Besoin d'aide ? WhatsApp : +228 99 44 45 63</p></div></section>
-
-<section id="gestion"><h2>Gestion interne - Bookings</h2><div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="search" placeholder="Rechercher booking, conteneur, client, plomb..." oninput="render()" style="flex:1"><button class="btn btn-green" onclick="showForm()">+ Nouveau booking</button></div><div style="overflow-x:auto"><table><thead><tr><th>Booking</th><th>Conteneur</th><th>Route</th><th>Statut</th><th>Action</th></tr></thead><tbody id="bookingRows"></tbody></table></div></div>
-<div id="formPanel" class="card" style="display:none;margin-top:14px"><h3 id="formTitle">Nouveau booking</h3><form id="bookingForm"><div class="grid2"><label>Booking<input id="booking" required placeholder="BK-2026-001"></label><label>Client<input id="client" required></label><label>Marchandise<input id="cargo" placeholder="Soja, cajou..."></label><label>Quantité<input id="quantity" placeholder="25 tonnes"></label><label>Départ<input id="origin" value="Lomé"></label><label>Destination<input id="destination" placeholder="Ouagadougou"></label><label>Conteneur<input id="cnum" placeholder="MSCU1234567"></label><label>Plomb<input id="cseal" placeholder="PL-456"></label><label>Statut<select id="status"><option>En attente</option><option>Chargé</option><option>En route</option><option>Arrivé</option><option>Livré</option></select></label><label>Camion<input id="truck" placeholder="TG-1234-AB"></label></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" onclick="hideForm()">Annuler</button><button class="btn btn-green" type="submit">Enregistrer</button></div></form></div>
-</section>
-
-<section id="devis"><h2>Demande de devis gratuit</h2><div class="card"><form onsubmit="return devis(event)"><div class="grid2"><label>Nom / Société<input id="dName" required></label><label>Téléphone / WhatsApp<input id="dPhone" required></label><label>Départ<input id="dFrom" value="Lomé"></label><label>Destination<input id="dTo" placeholder="Ouagadougou"></label></div><label>Marchandise & détails<textarea id="dMsg" rows="3" placeholder="Ex. 2 conteneurs de soja, 25 tonnes chacun..."></textarea></label><button class="btn btn-gold" type="submit">Envoyer sur WhatsApp</button><p class="muted" style="font-size:12px;margin-top:8px">Le message arrivera directement sur le WhatsApp PRIMACO : +228 99 44 45 63</p></form></div></section>
-
-<section id="contact"><h2>Contact</h2><div class="grid3"><div class="card"><b>📍 Adresse</b><p>Lomé, Togo - Port de Lomé</p></div><div class="card"><b>📞 Téléphone / WhatsApp</b><p>+228 99 44 45 63<br>Disponible 7j/7 - Lomé</p><a href="https://wa.me/22899444563" target="_blank"><button class="btn btn-gold" style="margin-top:8px">Discuter sur WhatsApp</button></a></div><div class="card"><b>✉️ Email</b><p>contact@primaco-logistique.tg</p></div></div></section>
+<div class="card">
+<h2 style="margin-top:0">+ Nouveau Booking</h2>
+<label>DATE *</label><input id="date" type="date">
+<label>CLIENT *</label><input id="client" placeholder="Ex: Koffi Doamek">
+<label>BOOKING *</label><input id="booking" placeholder="Ex: BK-2026-001">
+<label>CONTENEURS *</label><input id="conteneurs" placeholder="Ex: MSCU1234567, TGHU7654321">
+<label>PLOMBS</label><input id="plombs" placeholder="Ex: PL12345, PL67890">
+<label>CAMION</label><input id="camion" placeholder="Ex: TG-1234-AB">
+<label>CHAUFFEUR</label><input id="chauffeur" placeholder="Ex: Yao Mensah">
+<label>CONTACT</label><input id="contact" placeholder="Ex: 90 11 22 33">
+<label>STATUT</label><select id="statut"><option>En attente</option><option>En transit</option><option>Dédouanement</option><option>Livré</option></select>
+<label>NOTE</label><textarea id="note" placeholder="Observation..."></textarea>
+<button onclick="ajouter()">+ AJOUTER BOOKING</button>
+<button class="gold" onclick="exporter()">📥 Exporter Excel (CSV)</button>
 </div>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© 2026 PRIMACO Logistique • Lomé, Togo • +228 99 44 45 63</span><span>Lomé → Ouagadougou • Niamey • Bamako</span></div></footer>
+
+<div>
+<!-- ===== FILTRES RECHERCHE ===== -->
+<div class="filters">
+<h3>🔍 Recherches</h3>
+<div class="f-row">
+<div><label>📅 DATE</label><input id="fDate" type="date" onchange="afficher()"></div>
+<div><label>👤 CLIENT</label><input id="fClient" placeholder="Tape nom client..." oninput="afficher()"></div>
+<div><label>🚛 CAMION</label><input id="fCamion" placeholder="Tape plaque camion..." oninput="afficher()"></div>
+<div><label>📦 STATUT</label><select id="filtre" onchange="afficher()"><option value="">Tous statuts</option><option>En attente</option><option>En transit</option><option>Dédouanement</option><option>Livré</option></select></div>
+<div><label>&nbsp;</label><button class="small" style="background:#dc3545;width:100%" onclick="resetFiltres()">✖ Effacer</button></div>
+</div>
+<div style="margin-top:10px;display:flex;gap:8px">
+<input id="recherche" placeholder="🔍 Recherche générale : Booking, Conteneur, Plomb, Chauffeur, Contact..." oninput="afficher()" style="margin:0">
+</div>
+<div class="count" id="countResult"></div>
+</div>
+
+<div class="scroll">
+<table><thead><tr><th>DATE</th><th>CLIENT</th><th>BOOKING</th><th>CONTENEURS</th><th>PLOMBS</th><th>CAMION</th><th>CHAUFFEUR</th><th>CONTACT</th><th>STATUT</th><th>ACTIONS</th></tr></thead><tbody id="liste"></tbody></table>
+</div>
+</div>
+</div>
+
 <script>
-let data=JSON.parse(localStorage.getItem('primacoBookings')||'[]');
-function save(){localStorage.setItem('primacoBookings',JSON.stringify(data))}
-function render(){let q=(document.getElementById('search').value||'').toLowerCase();let f=data.filter(x=>JSON.stringify(x).toLowerCase().includes(q));document.getElementById('bookingRows').innerHTML=f.map(x=>`<tr><td><b>${x.booking}</b><br><span class="muted">${x.client}</span></td><td>${x.cnum}<br><span class="muted">Plomb: ${x.cseal}</span></td><td>${x.origin} → ${x.destination}<br><span class="muted">${x.cargo} • ${x.quantity}</span></td><td><span class="badge ${x.status==='Livré'?'ok':x.status==='En route'?'warn':'info'}">${x.status}</span></td><td><button onclick="delBooking('${x.id}')">Supprimer</button></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#888;padding:20px">Aucun booking. Cliquez sur + Nouveau booking</td></tr>'}
-function showForm(){document.getElementById('formPanel').style.display='block';document.getElementById('formPanel').scrollIntoView({behavior:'smooth'})}
-function hideForm(){document.getElementById('formPanel').style.display='none'}
-document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();let item={id:Date.now().toString()};['booking','client','cargo','quantity','origin','destination','cnum','cseal','status','truck'].forEach(k=>item[k]=document.getElementById(k).value);data.unshift(item);save();render();hideForm();alert('Booking enregistré !')});
-function delBooking(id){if(confirm('Supprimer ?')){data=data.filter(x=>x.id!==id);save();render()}}
-function track(e){e.preventDefault();let n=document.getElementById('trackNum').value.trim().toUpperCase();let x=data.find(a=>a.booking.toUpperCase()===n||a.cnum.toUpperCase()===n);document.getElementById('trackResult').innerHTML=x?`✅ ${x.booking} • ${x.cnum} • ${x.origin} → ${x.destination} • Statut: <b>${x.status}</b> • Camion: ${x.truck}`:`🔍 Aucun résultat pour ${n}. Vérifiez le numéro ou contactez-nous sur WhatsApp +228 99 44 45 63.`;return false}
-function devis(e){e.preventDefault();let t=`Bonjour PRIMACO, je veux un devis.%0ANom: ${document.getElementById('dName').value}%0ATel: ${document.getElementById('dPhone').value}%0ARoute: ${document.getElementById('dFrom').value} -> ${document.getElementById('dTo').value}%0ADetails: ${document.getElementById('dMsg').value}`;window.open('https://wa.me/22899444563?text='+t,'_blank');return false}
-render();
-</script></body></html>
+let data = JSON.parse(localStorage.getItem('primaco_booking_v2')||'[]');
+document.getElementById('date').valueAsDate = new Date();
+function sauver(){localStorage.setItem('primaco_booking_v2',JSON.stringify(data)); afficher();}
+function ajouter(){
+let c={dateRaw:date.value,date:date.value,client:client.value.trim(),booking:booking.value.trim(),conteneurs:conteneurs.value.trim(),plombs:plombs.value.trim(),camion:camion.value.trim(),chauffeur:chauffeur.value.trim(),contact:contact.value.trim(),statut:statut.value,note:note.value.trim()};
+if(!c.client||!c.booking||!c.conteneurs){alert('Mets au moins CLIENT + BOOKING + CONTENEURS');return;}
+if(c.date){let d=new Date(c.date+'T12:00:00'); c.date=d.toLocaleDateString('fr-FR');}
+data.unshift(c); sauver();
+client.value=booking.value=conteneurs.value=plombs.value=camion.value=chauffeur.value=contact.value=note.value=''; document.getElementById('date').valueAsDate=new Date();
+alert('Booking ajouté ✅');
+}
+function supprimer(i){if(confirm('Supprimer ce booking ?')){data.splice(i,1); sauver();}}
+function changer(i,s){data[i].statut=s; sauver();}
+function resetFiltres(){fDate.value=''; fClient.value=''; fCamion.value=''; filtre.value=''; recherche.value=''; afficher();}
+function afficher(){
+let q=recherche.value.toLowerCase(), f=filtre.value, fd=fDate.value, fc=fClient.value.toLowerCase(), fcam=fCamion.value.toLowerCase();
+let filtres=data.map((x,i)=>({...x,_i:i})).filter(x=>{
+if(f && x.statut!=f) return false;
+if(fd && x.dateRaw!=fd) return false;
+if(fc && !x.client.toLowerCase().includes(fc)) return false;
+if(fcam && !x.camion.toLowerCase().includes(fcam)) return false;
+if(q && !(x.client+' '+x.booking+' '+x.conteneurs+' '+x.plombs+' '+x.camion+' '+x.chauffeur+' '+x.contact).toLowerCase().includes(q)) return false;
+return true;
+});
+liste.innerHTML=filtres.map(x=>`<tr><td><b>${x.date||''}</b></td><td><b>${x.client}</b></td><td><b style="color:#12372c">${x.booking}</b></td><td>${x.conteneurs}</td><td>${x.plombs||'-'}</td><td><b>${x.camion||'-'}</b></td><td>${x.chauffeur||'-'}</td><td><a href="tel:${x.contact}">${x.contact||'-'}</a><br><a href="https://wa.me/228${(x.contact||'').replace(/\s/g,'')}" target="_blank" style="color:#25D366;font-weight:bold;font-size:11px">WhatsApp ↗</a></td><td><span class="badge ${x.statut.replace(' ','-')}">${x.statut}</span><br><select onchange="changer(${x._i},this.value)" style="margin-top:6px;padding:6px"><option>${x.statut}</option><option>En attente</option><option>En transit</option><option>Dédouanement</option><option>Livré</option></select></td><td class="actions"><button onclick="alert('CLIENT: ${x.client}\\nBOOKING: ${x.booking}\\nDATE: ${x.date}\\nCONTENEURS: ${x.conteneurs}\\nPLOMBS: ${x.plombs}\\nCAMION: ${x.camion}\\nCHAUFFEUR: ${x.chauffeur}\\nCONTACT: ${x.contact}\\nNOTE: ${x.note}')">👁️</button><button onclick="supprimer(${x._i})" style="background:#dc3545">🗑️</button></td></tr>`).join('')||'<tr><td colspan=10 style="text-align:center;padding:25px">Aucun résultat pour cette recherche.</td></tr>';
+countResult.textContent = `Résultats : ${filtres.length} booking(s) sur ${data.length} total`;
+cTotal.textContent=data.length; cTransit.textContent=data.filter(x=>x.statut=='En transit').length; cAttente.textContent=data.filter(x=>x.statut=='En attente').length; cLivre.textContent=data.filter(x=>x.statut=='Livré').length;
+}
+function exporter(){let csv='Date;Client;Booking;Conteneurs;Plombs;Camion;Chauffeur;Contact;Statut;Note\n'+data.map(x=>[x.date,x.client,x.booking,x.conteneurs,x.plombs,x.camion,x.chauffeur,x.contact,x.statut,x.note].join(';')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='primaco-booking.csv'; a.click();}
+afficher();
+</script>
+</body>
+</html>
